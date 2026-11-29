@@ -116,7 +116,7 @@ input,select,textarea{background:#ececef;color:#111;border:0;border-radius:10px;
 <div class="totbox"><span>Order total</span><b id="gt">$0</b></div>
 
 </div><div><h2><span class="num">03</span><span class="t">Your info</span></h2>
-<label for="cf">First name *</label><input id="cf" autocomplete="given-name"><label for="cl">Last name *</label><input id="cl" autocomplete="family-name">
+<input id="xe_hp" name="xe_hp_7" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none"><label for="cf">First name *</label><input id="cf" autocomplete="given-name"><label for="cl">Last name *</label><input id="cl" autocomplete="family-name">
 <label for="cp">Phone or email *</label><input id="cp" autocomplete="email">
 <label for="cs">Student name(s) (optional)</label><input id="cs">
 <button class='btn' id='finish'>Submit order</button></div></div>
@@ -239,7 +239,9 @@ if(!store.set('xe_orders',orders))say('Warning: this browser could not save the 
 editing=null;$('finish').textContent='Submit order';
 cart=[];renderCart();['cf','cl','cp','cs'].forEach(i=>{$(i).value=''});$('staff').hidden=true;
 showThanks(o);queue(o).then(r=>{const e=$('sendst');if(e)e.textContent=r===true?'✓ Your order was sent to Xtreme Edge.':'⚠ We could not send your order yet. Keep this page open or take a screenshot of it. It will keep retrying.'})}
+const T0=Date.now();
 $('finish').onclick=()=>{
+if(($('xe_hp')&&$('xe_hp').value)||Date.now()-T0<4000)return;
 if(!cart.length)return say('Add at least one item first.');
 const fn=$('cf').value.trim(),ln=$('cl').value.trim();if(!fn||!ln)return say('Please enter your first and last name.');const ct=$('cp').value.trim();if(!ct)return say('Please enter a phone number or email.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct)&&ct.replace(/\D/g,'').length<7)return say('Please enter a valid phone number or email.');
 const d={at:new Date().toLocaleString(),cust:fn+' '+ln,contact:ct,student:$('cs').value.trim(),items:cart,total:cartTot(cart)};
