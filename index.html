@@ -355,7 +355,7 @@ t.innerHTML='<h3 style="margin:0 0 6px">Thank you! '+esc(note)+' received</h3><d
 $('editord').onclick=()=>{const cur=orders.find(x=>x.k===o.k)||o;editing=cur;cart=JSON.parse(JSON.stringify(cur.items));const p=cur.cust.split(' ');$('cf').value=p.shift();$('cl').value=p.join(' ');$('cp').value=cur.contact;$('cs').value=cur.student||'';renderCart();$('finish').textContent='Save changes';t.hidden=true;scrollTo({top:0,behavior:'smooth'});say('Editing order #'+cur.id+'. Make your changes, then tap Save changes.')};
 $('thx').onclick=()=>{t.hidden=true;scrollTo({top:0,behavior:'smooth'})};
 t.scrollIntoView({behavior:'smooth'})}
-const SHEET_URL='https://script.google.com/macros/s/AKfycbxpqnDc9sHuYuIA9j79TujxCgOIBszqtHTxV7J28jbfWxFALJGhNqO6U7FpTq2ZQ1KQ/exec';
+const SHEET_URL='https://script.google.com/macros/s/AKfycby7rnrC9v768qa6kYSVyL5Ygn-_S24KIIhplbIWWYEvaLJlqad3YLom6fBztYfK0PjqJQ/exec';
 function codeId(){const A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let c;do{c='XE-';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)]}while(orders.some(o=>o.id===c));return c}
 const pack=o=>({id:String(o.id),at:o.at,cust:o.cust,contact:o.contact,student:o.student||'',total:o.total,items:o.items.map(x=>{const v=x.v;return{p:x.n,t:v['Make it a']||(x.n==='Karate Gi'?'Belt + name stand':''),nm:v['Name on item']||v['Name on stand']||'',b:belt(v),q:parseInt(v.Quantity)||1,u:x.p||0}})});
 let outbox=store.get('xe_out')||[],flushing=false;
